@@ -1,0 +1,570 @@
+/* 3D Scroll-Driven Roof Build Animation Styling — Baker Roofing */
+
+.roof-build-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: #16130F;
+  color: #EEEAE1;
+  overflow: hidden;
+  border: none !important;
+  box-sizing: border-box;
+}
+
+
+.roof-build-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 92px 32px 18px;
+  box-sizing: border-box;
+}
+
+/* TOP HUD BAR */
+.roof-build-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(238, 234, 225, 0.15);
+  flex-shrink: 0;
+  gap: 20px;
+}
+
+.roof-build-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.roof-build-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.roof-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(238, 234, 225, 0.06);
+  color: #EEEAE1;
+  border: 1px solid rgba(238, 234, 225, 0.2);
+  padding: 9px 18px;
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.roof-action-btn:hover {
+  background: rgba(238, 234, 225, 0.14);
+  border-color: #EEEAE1;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.roof-action-btn.active {
+  background: #FF4A1C;
+  color: #16130F;
+  border-color: #FF4A1C;
+}
+
+.roof-action-btn svg {
+  flex-shrink: 0;
+}
+
+/* 3D CANVAS STAGE (UNOBSTRUCTED, BORDER-FREE) */
+.roof-build-canvas-wrapper {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  margin: 10px 0;
+  border: none !important;
+  background: radial-gradient(circle at 50% 50%, #201c18 0%, #16130f 85%);
+  touch-action: pan-y;
+}
+
+.roof-build-canvas-wrapper canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  outline: none !important;
+  touch-action: pan-y;
+}
+
+/* OUTER 3D STAGE & CANVAS MOUNT */
+.roof-canvas-outer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.roof-canvas-mount {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  touch-action: pan-y;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .roof-canvas-mount {
+    cursor: grab;
+  }
+}
+
+/* 360° ORBIT MODE TOGGLE BUTTON */
+.roof-orbit-toggle {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(22, 19, 15, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(238, 234, 225, 0.22);
+  color: #EEEAE1;
+  padding: 8px 14px;
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  z-index: 15;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+
+.roof-orbit-toggle:hover {
+  background: rgba(238, 234, 225, 0.16);
+  border-color: #EEEAE1;
+  color: #FFF;
+  transform: translateY(-1px);
+}
+
+.roof-orbit-toggle.active {
+  background: #FF4A1C;
+  color: #16130F;
+  border-color: #FF4A1C;
+  box-shadow: 0 0 16px rgba(255, 74, 28, 0.55);
+}
+
+.roof-orbit-toggle svg {
+  flex-shrink: 0;
+}
+
+/* HELPER HINT WHEN 1-FINGER ORBIT IS ACTIVE */
+.roof-orbit-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(22, 19, 15, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 74, 28, 0.5);
+  padding: 6px 14px;
+  border-radius: 4px;
+  color: #EEEAE1;
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  z-index: 15;
+  white-space: nowrap;
+  animation: fadeInHint 0.3s ease-out;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes fadeInHint {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* KINETIC 1 TO 2 WORD PHASE TITLE BADGE */
+.kinetic-phase-badge {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  display: inline-flex;
+  flex-direction: column;
+  background: rgba(22, 19, 15, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(238, 234, 225, 0.16);
+  border-left: 3px solid #FF4A1C;
+  padding: 10px 18px 8px;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.kinetic-badge-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 2px;
+}
+
+.kinetic-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF4A1C;
+  box-shadow: 0 0 8px #FF4A1C;
+  animation: kineticPulse 1.8s infinite alternate;
+}
+
+@keyframes kineticPulse {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  100% { transform: scale(1.3); opacity: 1; }
+}
+
+.kinetic-num {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #8E8A82;
+  text-transform: uppercase;
+}
+
+.kinetic-title-mask {
+  overflow: hidden;
+  height: 28px;
+  display: flex;
+  align-items: center;
+}
+
+.kinetic-title-text {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #EEEAE1;
+  line-height: 1;
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+.kinetic-underline {
+  height: 2px;
+  width: 100%;
+  background: #FF4A1C;
+  margin-top: 5px;
+  transform-origin: left;
+}
+
+.kinetic-slide-in {
+  animation: kineticRise 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.kinetic-wipe-in {
+  animation: kineticWipe 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes kineticRise {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes kineticWipe {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* BOTTOM STEP SCRUBBER TIMELINE */
+.roof-build-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(238, 234, 225, 0.15);
+  flex-shrink: 0;
+}
+
+.roof-timeline-progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(238, 234, 225, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.roof-timeline-progress-bar {
+  height: 100%;
+  background: #FF4A1C;
+  box-shadow: 0 0 12px rgba(255, 74, 28, 0.8);
+  transition: width 0.1s linear;
+}
+
+.roof-timeline-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.roof-timeline-step-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 14px;
+  background: rgba(238, 234, 225, 0.04);
+  border: 1px solid rgba(238, 234, 225, 0.1);
+  color: #8E8A82;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.roof-timeline-step-btn:hover {
+  background: rgba(238, 234, 225, 0.08);
+  border-color: rgba(238, 234, 225, 0.25);
+  color: #EEEAE1;
+}
+
+.roof-timeline-step-btn.passed {
+  border-color: rgba(255, 74, 28, 0.35);
+}
+
+.roof-timeline-step-btn.active {
+  background: rgba(255, 74, 28, 0.12);
+  border-color: #FF4A1C;
+  color: #EEEAE1;
+}
+
+.roof-timeline-step-btn .step-num {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  color: #8E8A82;
+  margin-bottom: 2px;
+}
+
+.roof-timeline-step-btn.active .step-num,
+.roof-timeline-step-btn.passed .step-num {
+  color: #FF4A1C;
+}
+
+.roof-timeline-step-btn .step-text {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* HERO SECTION 3D INTEGRATION (BORDER-FREE & FREE-FLOATING) */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.hero .hero-visual.hero-3d-visual {
+  opacity: 1 !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+.hero-3d-visual {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  border: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+  touch-action: pan-y;
+}
+
+.hero-3d-visual .hero-canvas-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border: none !important;
+  background: transparent !important;
+  touch-action: pan-y;
+}
+
+.hero-3d-visual .hero-canvas-wrap canvas {
+  border: none !important;
+  outline: none !important;
+  touch-action: pan-y;
+}
+
+.hero-3d-visual .kinetic-phase-badge {
+  top: 14px;
+  left: 14px;
+  background: rgba(22, 19, 15, 0.88);
+  border: 1px solid rgba(238, 234, 225, 0.2);
+  border-left: 3px solid #FF4A1C;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.hero-3d-visual .roof-orbit-toggle {
+  top: 14px;
+  right: 14px;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: 100vh;
+    padding: 110px 0 40px;
+    display: flex;
+    align-items: center;
+  }
+  .hero-grid {
+    gap: 28px;
+  }
+  .roof-build-container {
+    padding: 86px 20px 16px;
+  }
+  .roof-build-top-bar {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .hero-3d-visual {
+    height: 380px;
+  }
+  .roof-timeline-step-btn {
+    padding: 8px 10px;
+  }
+  .roof-timeline-step-btn .step-text {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100vh;
+    padding: 95px 0 30px;
+  }
+  .hero h1, .hero .h1 {
+    font-size: clamp(38px, 9vw, 54px);
+    margin-top: 10px;
+  }
+  .hero-sub {
+    font-size: 14px;
+    margin-top: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hero-cta {
+    margin-top: 16px;
+    gap: 10px;
+  }
+  .hero-cta .btn {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+  .roof-build-section {
+    height: 100vh;
+  }
+  .roof-build-container {
+    padding: 78px 14px 12px;
+  }
+  .roof-build-top-bar {
+    padding-bottom: 10px;
+    gap: 12px;
+  }
+  .roof-build-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .roof-action-btn {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .hero-3d-visual {
+    height: 320px;
+  }
+  .hero-badge {
+    padding: 10px 14px;
+    bottom: -10px;
+    left: 0;
+  }
+  .hero-badge .n {
+    font-size: 32px;
+  }
+  .hero-badge .l {
+    font-size: 11px;
+  }
+  .kinetic-title-text {
+    font-size: 20px;
+  }
+  .kinetic-title-mask {
+    height: 24px;
+  }
+  .kinetic-phase-badge {
+    padding: 7px 14px 6px;
+    top: 10px;
+    left: 10px;
+  }
+  .roof-timeline-steps {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .roof-timeline-step-btn {
+    padding: 6px 4px;
+    align-items: center;
+  }
+  .roof-timeline-step-btn .step-num {
+    font-size: 16px;
+    margin-bottom: 0;
+  }
+  .roof-timeline-step-btn .step-text {
+    display: none;
+  }
+  .roof-orbit-toggle {
+    top: 10px;
+    right: 10px;
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+  .roof-orbit-hint {
+    bottom: 10px;
+    font-size: 11px;
+    padding: 5px 10px;
+    max-width: 90%;
+    text-align: center;
+    white-space: normal;
+  }
+}

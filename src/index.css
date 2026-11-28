@@ -1,0 +1,36 @@
+/* Base reset & custom utilities */
+:root {
+  --bs-body-bg: #EEEAE1;
+  --bs-body-color: #16130F;
+}
+
+body {
+  background-color: #EEEAE1;
+  color: #16130F;
+  font-family: "Hanken Grotesk", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Ensure smooth image rendering */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Active navigation link indicator matching Forgeline */
+.nav-link.active {
+  color: #FF4A1C !important;
+  font-weight: 700;
+}
+
+/* Interactive card hover transitions */
+.service-card, .proj-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+}
